@@ -1,0 +1,83 @@
+.background {
+    -fx-background-image: url('images/mesa.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+}
+
+/* Buttons styles */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #EFBA34, #725919);
+    -fx-text-fill: #F0F2F4;
+    -fx-font-size: 16px;
+    -fx-font-family: "Arial";
+    -fx-font-weight: bold;
+    -fx-padding: 10 10;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 8, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-alignment: center;
+    -fx-min-width: 125px;
+    -fx-min-height: 50px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #725919, #EFBA34);
+    -fx-text-fill: #260000;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 10, 0, 0, 4);
+}
+
+.button:pressed {
+    -fx-background-color: #260000;
+    -fx-text-fill: #F0F2F4;
+}
+
+.button:disabled {
+    -fx-background-color: #000027;
+    -fx-text-fill: #F0F2F4;
+    -fx-opacity: 0.6;
+}
+
+
+/* ComboBox styles */
+.combo-box {
+    -fx-background-color: #EFBA34;
+    -fx-border-radius: 5px;
+    -fx-padding: 10 10;
+    -fx-border-color: #725919;
+    -fx-border-width: 2px;
+    -fx-min-width: 200;
+}
+
+/* Text inside the ComboBox */
+.combo-box .list-cell {
+    -fx-text-fill: #000027;
+    -fx-font-size: 14px;
+    -fx-font-family: "Arial";
+}
+
+.combo-box .arrow-button {
+    -fx-color: #725919;
+}
+
+.combo-box:hover .arrow-button {
+    -fx-color: #F0F2F4;
+}
+
+.combo-box:hover {
+    -fx-background-color: #725919;
+    -fx-border-color: #EFBA34;
+}
+
+.combo-box:hover .list-cell {
+    -fx-text-fill: #F0F2F4;
+}
+
+.combo-box .list-view .list-cell {
+    -fx-text-fill: #000027;
+    -fx-background-color: #EFBA34;
+}
+
+.combo-box .list-view .list-cell:hover {
+    -fx-text-fill: #F0F2F4;
+    -fx-background-color: #725919;
+}

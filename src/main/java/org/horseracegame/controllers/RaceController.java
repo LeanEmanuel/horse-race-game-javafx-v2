@@ -3,8 +3,10 @@ package org.horseracegame.controllers;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -30,6 +32,8 @@ import java.util.*;
 
 public class RaceController {
 
+    @FXML
+    public Button exitButton;
     @FXML
     private Label announcerCommentsLabel;
     @FXML
@@ -148,6 +152,10 @@ public class RaceController {
         initializeBoardView();
         enableControlButtons();
         playRace();
+    }
+
+    public void initView(PlayerManager playerManager, GameHorsesRace gameHorsesRace) {
+        // TODO Aquí os entran los datos de una partida cargada con una carrera a medias
     }
 
 
@@ -561,6 +569,24 @@ public class RaceController {
         finishRaceScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/finishRaceView-style.css")).toExternalForm());
         // put the Player Creation scene in the stage
         stage.setScene(finishRaceScene);
+        stage.show();
+    }
+
+    public void backToWelcomeView(ActionEvent event) {
+        FXMLLoader welcomeViewLoader = new FXMLLoader(getClass().getResource("/org/horseracegame/WelcomeView.fxml"));
+        BorderPane welcomeViewRoot = null;
+        try {
+            welcomeViewRoot = welcomeViewLoader.load();
+        } catch (IOException e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+        WelcomeController welcomeController = welcomeViewLoader.getController();
+        welcomeController.initView(new PlayerManager()); // Back to WelcomeView with an unsetted game.
+
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene welcomeViewScene = new Scene(welcomeViewRoot);
+        welcomeViewScene.getStylesheets().add(Objects.requireNonNull(getClass().getResource("/welcomeView-style.css")).toExternalForm());
+        stage.setScene(welcomeViewScene);
         stage.show();
     }
 }

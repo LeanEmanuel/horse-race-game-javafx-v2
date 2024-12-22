@@ -141,6 +141,11 @@
                         <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
                      </VBox.margin>
                   </Button>
+                   <Button fx:id="exitButton" mnemonicParsing="false" onAction="#backToWelcomeView" text="Exit" textAlignment="CENTER">
+                       <VBox.margin>
+                           <Insets bottom="4.0" left="4.0" right="4.0" top="4.0" />
+                       </VBox.margin>
+                   </Button>
                </children>
             </VBox>
             </children>

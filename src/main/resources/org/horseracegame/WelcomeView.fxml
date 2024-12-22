@@ -20,6 +20,10 @@
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
                     </VBox.margin></Button>
+                <Button fx:id="loadGameButton" mnemonicParsing="false" onAction="#goToLoadGame" text="Load Game">
+                    <VBox.margin>
+                        <Insets bottom="10.0" top="10.0" />
+                    </VBox.margin></Button>
                 <Button fx:id="nextRaceButton" disable="true" mnemonicParsing="false" onAction="#goToBettingView" text="Next Race">
                     <VBox.margin>
                         <Insets bottom="10.0" top="10.0" />
